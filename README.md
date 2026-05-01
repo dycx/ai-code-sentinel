@@ -74,6 +74,14 @@ Average token consumption per review:
 
 Monthly estimate for a 20-person team: ~15M tokens
 
+## API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/webhook` | POST | GitHub webhook handler |
+| `/health` | GET | Health check |
+| `/usage` | GET | Token usage statistics |
+
 ## License
 
 MIT
