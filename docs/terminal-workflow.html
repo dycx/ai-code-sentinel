@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1a1a2e; padding: 40px; font-family: 'Menlo', 'Monaco', 'Consolas', monospace; }
+.terminal { background: #0d1117; border-radius: 12px; overflow: hidden; max-width: 800px; margin: 0 auto; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.titlebar { background: #161b22; padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.red { background: #ff5f57; }
+.yellow { background: #febc2e; }
+.green { background: #28c840; }
+.title { color: #8b949e; font-size: 13px; margin-left: 12px; }
+.content { padding: 20px; font-size: 13px; line-height: 1.6; color: #e6edf3; }
+.prompt { color: #58a6ff; }
+.cmd { color: #e6edf3; }
+.comment { color: #8b949e; }
+.success { color: #3fb950; }
+.warn { color: #d29922; }
+.error { color: #f85149; }
+.highlight { color: #bc8cff; }
+.path { color: #79c0ff; }
+.dim { color: #484f58; }
+.output { color: #8b949e; }
+</style>
+</head>
+<body>
+<div class="terminal">
+  <div class="titlebar">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+    <span class="title">vcaviar@dev: ~/projects/ai-code-sentinel</span>
+  </div>
+  <div class="content">
+    <div><span class="prompt">$</span> <span class="cmd">python -m sentinel serve --port 8080</span></div>
+    <div class="output">INFO: AI Code Sentinel starting up...</div>
+    <div class="output">INFO: Uvicorn running on http://0.0.0.0:8080</div>
+    <br>
+    <div><span class="dim"># Received GitHub webhook - PR #42 in vcaviar/team-api</span></div>
+    <div class="output">INFO: Starting review for PR #42 in vcaviar/team-api</div>
+    <div class="output">INFO: Triage: security=true, performance=true, style=true</div>
+    <br>
+    <div class="output">INFO: [SecurityAgent] Analyzing 8 changed files...</div>
+    <div class="output">INFO: [SecurityAgent] Found 2 critical, 1 high severity issues</div>
+    <div class="warn">  ⚠ SQL injection in src/auth.py:47</div>
+    <div class="warn">  ⚠ Hardcoded API key in config/production.yaml:12</div>
+    <br>
+    <div class="output">INFO: [PerfAgent] Analyzing 8 changed files...</div>
+    <div class="output">INFO: [PerfAgent] Found 1 high, 2 medium issues</div>
+    <div class="warn">  ⚠ N+1 query in services/user_service.py:89</div>
+    <br>
+    <div class="output">INFO: [StyleAgent] Analyzing 8 changed files...</div>
+    <div class="output">INFO: [StyleAgent] Found 3 low severity issues</div>
+    <br>
+    <div class="output">INFO: [TokenTracker] security: 12,847 tokens ($0.0064) | Model: mimo-v2.5-pro</div>
+    <div class="output">INFO: [TokenTracker] performance: 10,234 tokens ($0.0051) | Model: mimo-v2.5-pro</div>
+    <div class="output">INFO: [TokenTracker] style: 6,102 tokens ($0.0009) | Model: mimo-v2.5-lite</div>
+    <br>
+    <div class="output">INFO: Review complete for vcaviar/team-api#42: BLOCK (29,183 tokens)</div>
+    <div class="success">INFO: Posted review comment on PR #42</div>
+    <br>
+    <div><span class="prompt">$</span> <span class="cmd">python -m sentinel stats</span></div>
+    <div class="output">=== Token Usage Statistics ===</div>
+    <br>
+    <div class="output">Today:</div>
+    <div class="output">  Reviews: 23</div>
+    <div class="output">  Tokens:  672,891</div>
+    <div class="output">  Cost:    $0.3364</div>
+    <br>
+    <div class="output">Last 30 days:</div>
+    <div class="output">  Reviews: 487</div>
+    <div class="output">  Tokens:  14,213,847</div>
+    <div class="output">  Cost:    $6.19</div>
+    <br>
+    <div class="output">By Agent:</div>
+    <div class="output">  orchestrator: 1,949,461 tokens (487 reviews, $0.97)</div>
+    <div class="output">  security: 5,359,708 tokens (412 reviews, $2.68)</div>
+    <div class="output">  performance: 4,279,778 tokens (389 reviews, $2.14)</div>
+    <div class="output">  style: 2,609,708 tokens (401 reviews, $0.39)</div>
+  </div>
+</div>
+</body>
+</html>
